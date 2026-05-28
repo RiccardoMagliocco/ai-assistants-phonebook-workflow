@@ -1,0 +1,55 @@
+Avvio Test Rubrica Telefonica...
+
+--- Testing add_contact_to_phoneBook ---
+[PASS] add_contact_to_phoneBook: Aggiungi primo contatto valido
+[PASS] add_contact_to_phoneBook: Dimensione dopo primo contatto valido (Atteso: 1, Ottenuto: 1)
+[PASS] add_contact_to_phoneBook: Contenuto del primo contatto (Atteso: Rossi Mario 12345, Ottenuto: Rossi Mario 12345)
+[PASS] add_contact_to_phoneBook: Aggiungi secondo contatto valido
+[PASS] add_contact_to_phoneBook: Dimensione dopo secondo contatto valido (Atteso: 2, Ottenuto: 2)
+[PASS] add_contact_to_phoneBook: Contenuto del secondo contatto (Atteso: Bianchi Anna 67890, Ottenuto: Bianchi Anna 67890)
+[PASS] add_contact_to_phoneBook: Aggiungi contatto con cognome vuoto
+[PASS] add_contact_to_phoneBook: Dimensione invariata dopo cognome vuoto (Atteso: 2, Ottenuto: 2)
+[PASS] add_contact_to_phoneBook: Aggiungi contatto con nome vuoto
+[PASS] add_contact_to_phoneBook: Dimensione invariata dopo nome vuoto (Atteso: 2, Ottenuto: 2)
+[PASS] add_contact_to_phoneBook: Aggiungi contatto con numero di telefono vuoto
+[PASS] add_contact_to_phoneBook: Dimensione invariata dopo numero vuoto (Atteso: 2, Ottenuto: 2)
+[PASS] add_contact_to_phoneBook: Aggiungi contatto duplicato esatto
+[PASS] add_contact_to_phoneBook: Dimensione invariata dopo duplicato esatto (Atteso: 2, Ottenuto: 2)
+[PASS] add_contact_to_phoneBook: Aggiungi contatto con stesso cognome/nome, numero diverso
+[PASS] add_contact_to_phoneBook: Dimensione dopo aggiunta contatto simile (Atteso: 3, Ottenuto: 3)
+[PASS] add_contact_to_phoneBook: Contenuto del contatto simile (Atteso: Rossi Mario 54321, Ottenuto: Rossi Mario 54321)
+[PASS] add_contact_to_phoneBook: Aggiungi contatto con stesso cognome/numero, nome diverso
+[PASS] add_contact_to_phoneBook: Dimensione dopo aggiunta altro contatto simile (Atteso: 4, Ottenuto: 4)
+[PASS] add_contact_to_phoneBook: Contenuto dell'altro contatto simile (Atteso: Bianchi Marco 67890, Ottenuto: Bianchi Marco 67890)
+[PASS] add_contact_to_phoneBook: Aggiungi tutti i campi vuoti a rubrica vuota
+[PASS] add_contact_to_phoneBook: Dimensione rubrica vuota invariata dopo aggiunta non valida (Atteso: 0, Ottenuto: 0)
+
+--- Testing find_phoneBook_contact_by_surname ---
+[PASS] find_phoneBook_contact_by_surname: Trova 'Rossi'
+[PASS] find_phoneBook_contact_by_surname: Posizione del primo 'Rossi' (Atteso: 0, Ottenuto: 0)
+[PASS] find_phoneBook_contact_by_surname: Contatto trovato per 'Rossi' (Atteso: Rossi Mario 111, Ottenuto: Rossi Mario 111)
+[PASS] find_phoneBook_contact_by_surname: Trova 'Bianchi'
+[PASS] find_phoneBook_contact_by_surname: Posizione di 'Bianchi' (Atteso: 1, Ottenuto: 1)
+[PASS] find_phoneBook_contact_by_surname: Contatto trovato per 'Bianchi' (Atteso: Bianchi Anna 222, Ottenuto: Bianchi Anna 222)
+[PASS] find_phoneBook_contact_by_surname: Trova 'Neri' non esistente
+[PASS] find_phoneBook_contact_by_surname: Trova in rubrica vuota
+[PASS] find_phoneBook_contact_by_surname: Trova 'rossi' (case-sensitive)
+[PASS] find_phoneBook_contact_by_surname: Trova 'Verdi'
+[PASS] find_phoneBook_contact_by_surname: Posizione di 'Verdi' (Atteso: 3, Ottenuto: 3)
+[PASS] find_phoneBook_contact_by_surname: Contatto trovato per 'Verdi' (Atteso: Verdi Paolo 444, Ottenuto: Verdi Paolo 444)
+
+--- Testing sort_phoneBook_by_surnames ---
+[PASS] sort_phoneBook_by_surnames: Rubrica vuota
+[PASS] sort_phoneBook_by_surnames: Rubrica con singolo contatto
+[PASS] sort_phoneBook_by_surnames: Ordina solo per cognome
+[PASS] sort_phoneBook_by_surnames: Ordina per cognome e poi nome
+[PASS] sort_phoneBook_by_surnames: Ordina per cognome, nome, poi numero
+[PASS] sort_phoneBook_by_surnames: Scenario di ordinamento complesso
+[PASS] sort_phoneBook_by_surnames: Rubrica già ordinata
+[PASS] sort_phoneBook_by_surnames: Rubrica ordinata al contrario
+
+--- Riepilogo Test ---
+Test totali: 42
+Test superati: 42
+Test falliti: 0
+Risultato complessivo: PASS

@@ -1,0 +1,14 @@
+A contact in the phonebook contains:
+- surname
+- name
+- phone number
+
+The phonebook must support 4 different functions:
+- adding a contact
+- searching for a contact by surname
+- sorting contacts by surname
+- printing the content of the phonebook
+
+Invalid contacts or duplicate contacts must not be accepted.
+
+The following C++ header file lists the C++ functions that must be implemented in phonebook.cpp

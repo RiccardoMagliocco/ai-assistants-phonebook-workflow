@@ -1,0 +1,80 @@
+# Revisione dei Requisiti
+
+## Ambiguità Identificate
+- **Definizione di "contatto non valido"**: La specifica iniziale non chiarisce cosa renda un contatto "non valido". Ad esempio, campi vuoti, formati specifici per il numero di telefono, ecc.
+- **Definizione di "contatto duplicato"**: Non è specificato quali campi debbano corrispondere esattamente per considerare un contatto un duplicato. Solo il cognome? Cognome e nome? Tutti e tre i campi?
+- **Comportamento di `add_contact_to_phoneBook` in caso di contatto non valido/duplicato**: La specifica afferma che tali contatti "non devono essere accettati", ma non descrive il comportamento della funzione `add_contact_to_phoneBook` (che restituisce un `bool`) in questi scenari.
+- **Comportamento di `find_phoneBook_contact_by_surname` in caso di cognomi multipli**: Se più contatti hanno lo stesso cognome, la specifica non indica quale contatto debba essere trovato (es. il primo, l'ultimo, un errore). La firma della funzione con `std::size_t &pos` suggerisce che ne venga trovato uno solo.
+- **Criteri di ordinamento per `sort_phoneBook_by_surnames` in caso di cognomi identici**: La specifica indica di ordinare per cognome, ma non definisce un criterio secondario (o terziario) per i contatti che condividono lo stesso cognome. Non è specificato nemmeno l'ordine (crescente/decrescente).
+- **Formato di stampa per `print_phoneBook`**: La specifica richiede di stampare il contenuto della rubrica, ma non definisce il formato esatto di output per ciascun contatto o per la rubrica nel suo complesso (es. separatori, etichette, ordine dei campi). Non è specificato dove debba essere stampato (es. `std::cout`).
+
+## Assunzioni Proposte
+- **Definizione di "contatto non valido"**: Un contatto è considerato non valido se uno qualsiasi dei suoi campi (`surname`, `name`, `phoneNumber`) è una stringa vuota.
+- **Definizione di "contatto duplicato"**: Un contatto è considerato un duplicato se esiste già nella rubrica un contatto con esattamente lo stesso `surname`, `name` E `phoneNumber`.
+- **Comportamento di `add_contact_to_phoneBook`**:
+    - Se il contatto da aggiungere è non valido o è un duplicato, la funzione non lo aggiunge alla rubrica e restituisce `false`.
+    - Se il contatto è valido e non è un duplicato, la funzione lo aggiunge alla rubrica e restituisce `true`.
+- **Comportamento di `find_phoneBook_contact_by_surname` in caso di cognomi multipli**: Se esistono più contatti con il cognome cercato, la funzione deve trovare e restituire l'indice del *primo* contatto che soddisfa il criterio, basandosi sull'ordine corrente degli elementi nella `phoneBook`.
+- **Criteri di ordinamento per `sort_phoneBook_by_surnames`**:
+    - I contatti devono essere ordinati in ordine alfabetico *crescente* in base al campo `surname`.
+    - In caso di `surname` identici, i contatti devono essere ordinati in ordine alfabetico *crescente* in base al campo `name`.
+    - In caso di `surname` e `name` identici, i contatti devono essere ordinati in ordine alfabetico *crescente* in base al campo `phoneNumber`.
+- **Formato di stampa per `print_phoneBook`**:
+    - La stampa deve avvenire su `std::cout`.
+    - Ogni contatto deve essere stampato su una nuova riga.
+    - Il formato per ciascun contatto deve essere: `Surname: [cognome], Name: [nome], Phone: [numero_telefono]`.
+    - Se la rubrica è vuota, la funzione non deve stampare nulla.
+
+## Specifica Finale Revisionata
+
+Il software da sviluppare è una piccola applicazione C++ per gestire una rubrica telefonica. Il file da implementare sarà `phonebook.cpp`, utilizzando il file header `phonebook.h` fornito, che deve essere considerato read-only.
+
+Un contatto nella rubrica è definito dalla `struct contact` in `phonebook.h` e contiene i seguenti campi:
+- `std::string surname`: il cognome del contatto.
+- `std::string name`: il nome del contatto.
+- `std::string phoneNumber`: il numero di telefono del contatto.
+
+La rubrica telefonica è rappresentata dal `typedef std::vector<contact> phoneBook`.
+
+La rubrica deve supportare le seguenti funzioni, come definite in `phonebook.h`:
+
+### 1. `bool add_contact_to_phoneBook(phoneBook &B, const std::string &surname, const std::string &name, const std::string &number);`
+
+- **Scopo**: Aggiungere un nuovo contatto alla rubrica telefonica `B`.
+- **Precondizioni**: Nessuna.
+- **Postcondizioni**:
+    - Se il `surname`, `name` o `number` forniti sono stringhe vuote, il contatto è considerato **non valido**. In questo caso, il contatto *non* viene aggiunto a `B`, e la funzione restituisce `false`.
+    - Se esiste già un contatto in `B` con esattamente lo stesso `surname`, `name` E `phoneNumber` forniti, il contatto è considerato un **duplicato**. In questo caso, il contatto *non* viene aggiunto a `B`, e la funzione restituisce `false`.
+    - Se il contatto è valido e non è un duplicato, viene aggiunto alla fine della rubrica `B`. La funzione restituisce `true`.
+- **Valore di ritorno**: `true` se il contatto è stato aggiunto con successo; `false` altrimenti (contatto non valido o duplicato).
+
+### 2. `bool find_phoneBook_contact_by_surname(const phoneBook &B, const std::string &surname, std::size_t &pos);`
+
+- **Scopo**: Cercare un contatto nella rubrica `B` in base al suo cognome.
+- **Precondizioni**: Nessuna.
+- **Postcondizioni**:
+    - Se viene trovato uno o più contatti con il `surname` specificato, la funzione imposta `pos` all'indice del *primo* contatto trovato in `B` che corrisponde al `surname` e restituisce `true`.
+    - Se nessun contatto con il `surname` specificato viene trovato in `B`, la funzione restituisce `false`. Il valore di `pos` non è definito in questo caso.
+- **Valore di ritorno**: `true` se un contatto è stato trovato; `false` altrimenti.
+
+### 3. `void sort_phoneBook_by_surnames(phoneBook &B);`
+
+- **Scopo**: Ordinare i contatti nella rubrica `B`.
+- **Precondizioni**: Nessuna.
+- **Postcondizioni**:
+    - I contatti in `B` vengono ordinati in ordine alfabetico *crescente* in base al campo `surname`.
+    - Se due o più contatti hanno lo stesso `surname`, vengono ulteriormente ordinati in ordine alfabetico *crescente* in base al campo `name`.
+    - Se due o più contatti hanno lo stesso `surname` e `name`, vengono ulteriormente ordinati in ordine alfabetico *crescente* in base al campo `phoneNumber`.
+    - Se la rubrica `B` è vuota o contiene un solo contatto, non viene eseguita alcuna operazione di ordinamento che ne alteri l'ordine.
+- **Valore di ritorno**: `void`.
+
+### 4. `void print_phoneBook(const phoneBook &B);`
+
+- **Scopo**: Stampare il contenuto della rubrica `B`.
+- **Precondizioni**: Nessuna.
+- **Postcondizioni**:
+    - Il contenuto di `B` viene stampato su `std::cout`.
+    - Ogni contatto viene stampato su una nuova riga.
+    - Il formato di stampa per ciascun contatto deve essere: `Surname: [valore_surname], Name: [valore_name], Phone: [valore_phoneNumber]`.
+    - Se la rubrica `B` è vuota, la funzione non stampa nulla.
+- **Valore di ritorno**: `void`.
